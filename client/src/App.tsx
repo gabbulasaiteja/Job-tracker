@@ -4,6 +4,7 @@ import FoldersSection from "./components/FoldersSection";
 import ApplicationsSection from "./components/ApplicationsSection";
 import DashboardSection from "./components/DashboardSection";
 import { fetchReminders } from "./api/reminders";
+import { supabase } from "./utils/supabase";
 
 type NavTab = "dashboard" | "folders" | "applications" | "companies";
 
@@ -20,17 +21,16 @@ export default function App() {
   const notifiedIds = useRef<Set<number>>(new Set());
 
   useEffect(() => {
-    fetch("/api/health")
-      .then(async (res) => {
-        const data: HealthResponse = await res.json();
-        if (!res.ok || !data.ok) {
-          throw new Error("DB error");
+    supabase
+      .from("companies")
+      .select("id", { count: "exact", head: true })
+      .then(({ error }) => {
+        if (error) {
+          setDbStatus("error");
+        } else {
+          setDbStatus("connected");
+          setDbName("Supabase");
         }
-        setDbStatus("connected");
-        setDbName(data.database ?? null);
-      })
-      .catch(() => {
-        setDbStatus("error");
       });
   }, []);
 

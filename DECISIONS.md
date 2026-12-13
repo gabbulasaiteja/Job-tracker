@@ -21,3 +21,8 @@
   - `idx_folders_parent_id` + partial unique indexes (`uq_folders_parent_name`, `uq_folders_root_name`): Supports fast `WITH RECURSIVE` hierarchy traversal and sibling uniqueness.
   - `idx_applications_company_id`, `idx_applications_folder_id`, `idx_applications_status`, `idx_applications_applied_date`, `idx_applications_updated_at`: Cover dashboard `GROUP BY current_status`, folder detail joins, and `/api/applications` filtering/sorting.
   - Partial indexes `idx_activities_upcoming` (`WHERE is_completed = FALSE`) and `idx_reminders_pending_due` (`WHERE status = 'pending'`): Keep dashboard upcoming/due queries small and fast as historical completed records grow.
+
+## ADR-004: Direct Supabase JS Client for Cloudflare Static Deployment
+- **Date:** 2026-12-13
+- **Decision:** Connect `client/` directly to Supabase PostgreSQL via `@supabase/supabase-js` (`VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`), and add `wrangler.jsonc` pointing to `client/dist`.
+- **Reason:** Allows the Vite + React app deployed on Cloudflare Workers Static Assets to persist and query PostgreSQL data directly without hosting a separate Express server.
