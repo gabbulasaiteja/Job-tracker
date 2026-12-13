@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f7f7f3;
+  --white: #ffffff;
+  --ink: #20221f;
+  --muted: #85877f;
+  --line: #e7e8e1;
+  --yellow: #ffd12f;
+  --yellow2: #ffbf00;
+  --soft: #f0f0e9;
+  --green: #55735d;
+  --red: #a45a4e;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Manrope', sans-serif;
+}
+
+.font-mono-label {
+  font-family: 'DM Mono', monospace;
+}
+
+/* Brand folder mark */
+.brandmark {
+  width: 34px;
+  height: 29px;
+  position: relative;
+  flex-shrink: 0;
+}
+.brandmark::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 23px;
+  height: 19px;
+  background: #f0a900;
+  border-radius: 7px 5px 2px 2px;
+  transform: skew(8deg);
+}
+.brandmark::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 33px;
+  height: 19px;
+  background: var(--yellow);
+  border-radius: 4px 7px 5px 5px;
+  box-shadow: 0 3px 0 #e5b51e;
+}
+
+/* Folder card illustration */
+.folder-art {
+  width: 58px;
+  height: 43px;
+  position: relative;
+}
+.folder-art::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 2px;
+  width: 29px;
+  height: 15px;
+  background: var(--tab, #f0b500);
+  border-radius: 5px 5px 0 0;
+  transform: skew(14deg);
+}
+.folder-art::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 58px;
+  height: 33px;
+  background: var(--folder, #ffd12f);
+  border-radius: 3px 6px 5px 5px;
+  box-shadow: 0 2px 0 var(--shade, #e6b91f);
+}
+
+.tone-yellow { --tab: #f0b500; --folder: #ffd12f; --shade: #e6b91f; }
+.tone-grey { --tab: #b8b9ad; --folder: #dedfd7; --shade: #c8c9bf; }
+.tone-blue { --tab: #a9b6bd; --folder: #d7e0e2; --shade: #c2cdd0; }
+.tone-green { --tab: #a8b59e; --folder: #d6dfcf; --shade: #c2ceb9; }
+.tone-orange { --tab: #e2a46c; --folder: #f3c99f; --shade: #e4b587; }
+.tone-lavender { --tab: #b3a9c8; --folder: #ddd7e9; --shade: #c8c0d9; }
